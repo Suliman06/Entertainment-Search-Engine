@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ app_name }}</title>
+  <link rel="preconnect" href="https://image.tmdb.org" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+  <div class="bg-orb orb-c"></div>
+  <div class="bg-grid"></div>
+
+  <aside class="side-rail" id="sideRail">
+    <div class="rail-brand">
+      <div class="brand-mark">E</div>
+      <div>
+        <strong>ENT Search</strong>
+        <small>Gaming + media style</small>
+      </div>
+    </div>
+
+    <nav class="rail-nav">
+      <button class="rail-link active" type="button" data-scroll-target="heroSection">🏠 <span>Home</span></button>
+      <button class="rail-link" type="button" data-scroll-target="searchPanel">🔎 <span>Search</span></button>
+      <button class="rail-link" type="button" data-scroll-target="resultsPanel">🎯 <span>Results</span></button>
+      <button class="rail-link" type="button" data-scroll-target="footerSection">👥 <span>Admins</span></button>
+    </nav>
+
+    <div class="rail-domain-box">
+      <div class="rail-title">Quick domains</div>
+      <button class="rail-chip" type="button" data-domain="movies">🎬 Movies</button>
+      <button class="rail-chip" type="button" data-domain="tvshows">📺 TV</button>
+      <button class="rail-chip" type="button" data-domain="games">🎮 Games</button>
+      <button class="rail-chip" type="button" data-domain="music">🎵 Music</button>
+    </div>
+
+    <div class="rail-tip">
+      <div class="rail-title">Quick tip</div>
+      <p>Use title, genre, artist, developer, or keywords to get stronger ranked results.</p>
+    </div>
+  </aside>
+
+  <button class="mobile-rail-toggle" id="mobileRailToggle" type="button">☰ Menu</button>
+
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <div class="brand-mark">E</div>
+        <div>
+          <div class="brand-name">Entertainment Search</div>
+          <div class="brand-sub">Unified discovery for movies, TV, games, and music</div>
+        </div>
+      </div>
+      <div class="topbar-pills">
+        <span class="mini-pill">FastAPI</span>
+        <span class="mini-pill">Ranked retrieval</span>
+        <span class="mini-pill">4 live datasets</span>
+      </div>
+    </header>
+
+    <section class="hero-card premium-hero" id="heroSection">
+      <div class="hero-copy">
+        <div class="eyebrow">Premium visual search experience</div>
+        <h1>Discover entertainment across all four datasets in one place.</h1>
+        <p class="hero-text">
+          Search movies, TV shows, games, and music with smarter ranking, richer details,
+          live suggestions, clearer cards, side navigation, and a playful gaming-style interface.
+        </p>
+
+        <div class="hero-actions-row">
+          <button class="primary-btn hero-action" type="button" data-quick-query="interstellar">Try “interstellar”</button>
+          <button class="ghost-btn hero-action" type="button" data-quick-query="counter strike">Try “counter strike”</button>
+        </div>
+
+        <div class="hero-badges">
+          <span class="hero-badge">real posters</span>
+          <span class="hero-badge">steam covers</span>
+          <span class="hero-badge">music artwork</span>
+          <span class="hero-badge">smart filters</span>
+          <span class="hero-badge">cool popups</span>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-card emphasis">
+            <span class="stat-label">Indexed records</span>
+            <strong id="statRecords">Loading…</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Indexed domains</span>
+            <strong id="statDomains">4</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Search mode</span>
+            <strong id="previewMode">All domains</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Ranking</span>
+            <strong>Lexical + metadata</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-side">
+        <div class="showcase-panel">
+          <div class="showcase-head">
+            <span>Experience highlights</span>
+            <span class="showcase-status">Live</span>
+          </div>
+          <div class="showcase-grid">
+            <button class="showcase-tile" type="button" data-domain-target="movies" data-quick-query="batman">
+              <span class="showcase-icon">🎬</span>
+              <strong>Movies</strong>
+              <small>posters, votes, runtime</small>
+            </button>
+            <button class="showcase-tile" type="button" data-domain-target="tvshows" data-quick-query="friends">
+              <span class="showcase-icon">📺</span>
+              <strong>TV shows</strong>
+              <small>seasons, status, airing dates</small>
+            </button>
+            <button class="showcase-tile" type="button" data-domain-target="games" data-quick-query="elden ring">
+              <span class="showcase-icon">🎮</span>
+              <strong>Games</strong>
+              <small>covers, owners, price</small>
+            </button>
+            <button class="showcase-tile" type="button" data-domain-target="music" data-quick-query="dua lipa">
+              <span class="showcase-icon">🎵</span>
+              <strong>Music</strong>
+              <small>artwork, album, tempo</small>
+            </button>
+          </div>
+          <p class="showcase-note">Click any tile to switch domain and run a sample search instantly.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-strip">
+      <article class="feature-card">
+        <span class="feature-kicker">Search intelligence</span>
+        <h3>Weighted relevancy scoring</h3>
+        <p>Title matches rank highest, then genres, keywords, overview text, votes, rating, and popularity signals.</p>
+      </article>
+      <article class="feature-card">
+        <span class="feature-kicker">Clear visuals</span>
+        <h3>Image-first result cards</h3>
+        <p>Large posters and covers make results easier to scan while keeping details readable and well grouped.</p>
+      </article>
+      <article class="feature-card">
+        <span class="feature-kicker">Unified discovery</span>
+        <h3>One interface, four media types</h3>
+        <p>Explore movies, series, games, and songs through one polished UI with shared filters and ranking.</p>
+      </article>
+    </section>
+
+    <main class="dashboard">
+      <section class="search-card" id="searchPanel">
+        <form id="searchForm" class="search-form" autocomplete="off">
+          <div class="search-shell">
+            <div class="search-headline">
+              <div>
+                <span class="section-eyebrow">Search command center</span>
+                <h2>Find your next movie, game, show, or song</h2>
+              </div>
+              <button class="search-surprise" id="surpriseBtn" type="button">✨ Surprise me</button>
+            </div>
+
+            <div class="search-input-wrap premium-search">
+              <span class="search-icon">⌕</span>
+              <input id="queryInput" type="text" placeholder="Search title, genre, creator, keywords…" />
+              <button class="primary-btn search-main-btn" type="submit">Search now</button>
+              <button class="ghost-btn clear-btn" id="clearSearch" type="button">Clear</button>
+              <div id="suggestions" class="suggestions"></div>
+            </div>
+
+            <div class="toolbar-row">
+              <div class="chips" id="domainChips">
+                <button type="button" class="chip active" data-domain="all">All</button>
+                <button type="button" class="chip" data-domain="movies">Movies</button>
+                <button type="button" class="chip" data-domain="tvshows">TV Shows</button>
+                <button type="button" class="chip" data-domain="games">Games</button>
+                <button type="button" class="chip" data-domain="music">Music</button>
+              </div>
+
+              <div class="toolbar-actions">
+                <label class="inline-field">
+                  <span>Sort by</span>
+                  <select id="sortBy">
+                    <option value="relevance">Best match</option>
+                    <option value="rating">Highest rating</option>
+                    <option value="popularity">Most popular</option>
+                    <option value="newest">Newest</option>
+                    <option value="title">Title A–Z</option>
+                  </select>
+                </label>
+
+                <label class="inline-field compact">
+                  <span>Limit</span>
+                  <select id="limit">
+                    <option value="12">12</option>
+                    <option value="16" selected>16</option>
+                    <option value="24">24</option>
+                    <option value="32">32</option>
+                  </select>
+                </label>
+
+                <button class="ghost-btn" id="toggleFilters" type="button">Advanced filters</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="quick-search-row">
+            <button class="mini-search" type="button" data-quick-query="breaking bad">breaking bad</button>
+            <button class="mini-search" type="button" data-quick-query="grand theft auto">grand theft auto</button>
+            <button class="mini-search" type="button" data-quick-query="taylor swift">taylor swift</button>
+            <button class="mini-search" type="button" data-quick-query="action thriller">action thriller</button>
+            <button class="mini-search" type="button" data-quick-query="romantic comedy">romantic comedy</button>
+          </div>
+
+          <div id="advancedFilters" class="advanced-filters hidden">
+            <label>
+              <span>Minimum year</span>
+              <input id="minYear" type="number" placeholder="e.g. 2018" />
+            </label>
+
+            <label>
+              <span>Minimum rating</span>
+              <input id="minRating" type="number" step="0.1" placeholder="e.g. 7" />
+            </label>
+
+            <label class="toggle-row">
+              <input id="exactMatch" type="checkbox" />
+              <span>Exact title preference</span>
+            </label>
+
+            <label class="toggle-row">
+              <input id="titlesOnly" type="checkbox" />
+              <span>Titles only</span>
+            </label>
+
+            <label class="toggle-row">
+              <input id="includeOverview" type="checkbox" checked />
+              <span>Include overview</span>
+            </label>
+
+            <label class="toggle-row">
+              <input id="includeKeywords" type="checkbox" checked />
+              <span>Include keywords / tags</span>
+            </label>
+
+            <label class="toggle-row">
+              <input id="includeGenres" type="checkbox" checked />
+              <span>Include genres</span>
+            </label>
+
+            <label class="toggle-row">
+              <input id="releasedOnly" type="checkbox" checked />
+              <span>Released only</span>
+            </label>
+          </div>
+        </form>
+      </section>
+
+      <section class="results-head" id="resultsPanel">
+        <div>
+          <div class="section-eyebrow">Search output</div>
+          <h2 id="resultsTitle">Search across all four datasets</h2>
+          <p id="resultsMeta">Use the bar above to search with ranking, suggestions, and visual result cards.</p>
+        </div>
+        <div id="countBadges" class="count-badges"></div>
+      </section>
+
+      <section id="loadingState" class="loading-state hidden">
+        <div class="spinner"></div>
+        <h3>Searching your entertainment index…</h3>
+        <p>This usually takes a moment while the API ranks your results.</p>
+      </section>
+
+      <section id="emptyState" class="empty-state hidden">
+        <div class="empty-emoji">🪐</div>
+        <h3>No matching results</h3>
+        <p>Try a broader title, another genre, or switch the search domain.</p>
+      </section>
+
+      <section id="resultsGrid" class="results-grid"></section>
+
+      <section id="paginationBar" class="pagination-bar hidden">
+        <button class="ghost-btn" id="prevPageBtn" type="button">← Previous</button>
+        <div id="pageInfo" class="page-info">Page 1 of 1</div>
+        <button class="ghost-btn" id="nextPageBtn" type="button">Next →</button>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="footerSection">
+      <div class="footer-brand">
+        <div class="brand-mark">E</div>
+        <div>
+          <h3>Entertainment Search Engine</h3>
+          <p>Unified search across movies, TV shows, games, and music with a premium gaming-inspired UI.</p>
+        </div>
+      </div>
+
+      <div class="footer-admins">
+        <article class="admin-card">
+          <span class="admin-role">Admin</span>
+          <h4>Aymen</h4>
+          <div class="admin-links">
+            <a href="#" aria-label="Aymen LinkedIn">LinkedIn</a>
+            <a href="#" aria-label="Aymen GitHub">GitHub</a>
+            <a href="mailto:aymen@example.com" aria-label="Aymen Email">Email</a>
+          </div>
+        </article>
+        <article class="admin-card">
+          <span class="admin-role">Admin</span>
+          <h4>Sulliman</h4>
+          <div class="admin-links">
+            <a href="#" aria-label="Sulliman LinkedIn">LinkedIn</a>
+            <a href="#" aria-label="Sulliman GitHub">GitHub</a>
+            <a href="mailto:sulliman@example.com" aria-label="Sulliman Email">Email</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="footer-note">Tip: replace the footer links with your real LinkedIn, GitHub, and email before submission.</div>
+    </footer>
+  </div>
+
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
